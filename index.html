@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSIÓN 9 -->
+<!-- VERSIÓN 10 -->
 <html lang="es-MX">
 <head>
 <base target="_top">
@@ -472,7 +472,7 @@
     </div>
   </form>
 
-  <p class="foot">Tu información es confidencial. · v9</p>
+  <p class="foot">Tu información es confidencial. · v10</p>
 </main>
 
 <!-- Ventana de firma (pantalla completa) -->
@@ -498,6 +498,10 @@
 (function () {
   // Dirección de Google (Apps Script) que recibe los datos cuando el formulario está en la página propia
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxnpVxL5JTdwCGcb-Frj3CZV03UDM6M02RC85--zQYdEmxhSy8fwk2UBwuelAvhfHBc/exec';
+  // Código del link personal (?s=XXXXXX) que se manda por WhatsApp desde la pestaña Solicitudes
+  var SOLICITUD = (function () {
+    try { var m = location.search.match(/[?&]s=([A-Za-z0-9]{4,12})/); return m ? m[1].toUpperCase() : ''; } catch (e) { return ''; }
+  })();
   var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   var TOTAL = 3;
   var step = 1;
@@ -696,6 +700,7 @@
     var tutor = radio('firmante') === 'tutor';
     var data = {
       id: submissionId,
+      solicitud: SOLICITUD,
       nombres: val('nombres'),
       paterno: val('paterno'),
       materno: val('materno'),
